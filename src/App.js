@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
 
-function App() {
+import { useSelector, useDispatch } from "react-redux";
+import { useState } from "react";
+
+export default function App() {
+
+  const count = useSelector((state) => state.count);
+  const dispatch = useDispatch();
+
+  const [value, setValue] = useState("");
+
+  const handleIncrease = () => {
+    dispatch({ type: "BYVALUE", payload: Number(value) });
+    setValue("");
+  };
+
+  const handleDecrease = () => {
+    dispatch({ type: "BYVALUE", payload: -Number(value) });
+    setValue("");
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+
+      <button onClick={() => dispatch({ type: "BOTH", payload: 1 })}> + </button>
+      <button onClick={() => dispatch({ type: "BOTH", payload: -1 })}> - </button>
+      <h1>Count: {count}</h1>
+
+      <input type="number" value={value} onChange={(e) => setValue(e.target.value)}/>
+      <button onClick={handleIncrease}>Increase By Value</button>
+      <button onClick={handleDecrease}> Decrease By Value</button>
+
     </div>
   );
 }
-
-export default App;
