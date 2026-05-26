@@ -24,6 +24,7 @@ export default function App() {
 
       <button onClick={() => dispatch({ type: "BOTH", payload: 1 })}> + </button>
       <button onClick={() => dispatch({ type: "BOTH", payload: -1 })}> - </button>
+      <button onClick={() => dispatch({ type: "RESET" })}> Reset </button>
       <h1>Count: {count}</h1>
 
       <input type="number" value={value} onChange={(e) => setValue(e.target.value)}/>
